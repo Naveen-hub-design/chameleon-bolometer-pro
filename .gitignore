@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build & distribution outputs
+dist/
+build/
+coverage/
+.nyc_output/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# IDE & editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+tmp/
+temp/
+.cache/
