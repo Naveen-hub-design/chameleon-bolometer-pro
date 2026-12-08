@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js",
+    "check:syntax": "node -e \"import('node:fs').then(async fs => { const { execFileSync } = await import('node:child_process'); const walk = d => fs.readdirSync(d, {withFileTypes:true}).flatMap(e => e.isDirectory() ? walk(d+'/'+e.name) : e.name.endsWith('.js') ? [d+'/'+e.name] : []); for (const f of [...walk('src'), ...walk('tests')]) execFileSync('node', ['--check', f]); console.log('Syntax OK'); })\"",
     "start": "python -m http.server 8080"
   },
   "keywords": [
