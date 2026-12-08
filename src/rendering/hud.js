@@ -65,13 +65,19 @@ export class HUDController {
     }
 
     const stability = computeStabilityPercent(crystal);
-    this.stabilityBar.style.width = `${stability}%`;
-    this.stabilityText.textContent = `${stability}%`;
+    const stabStr = `${stability}%`;
+    if (this.stabilityText.textContent !== stabStr) {
+      this.stabilityBar.style.width = stabStr;
+      this.stabilityText.textContent = stabStr;
+    }
     this.stabilityBar.classList.toggle('warn', stability < 45);
 
     const danger = Math.round(gameState.dangerMeter);
-    this.dangerBar.style.width = `${danger}%`;
-    this.dangerText.textContent = `${danger}%`;
+    const dangerStr = `${danger}%`;
+    if (this.dangerText.textContent !== dangerStr) {
+      this.dangerBar.style.width = dangerStr;
+      this.dangerText.textContent = dangerStr;
+    }
 
     this.soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
 
