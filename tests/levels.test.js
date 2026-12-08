@@ -18,3 +18,9 @@ test('all 5 levels have unique IDs, valid spectra, and valid beam/exit configs',
   assert.equal(getLevelConfig(999).id, 1);
   assert.equal(buildLevelInstance(5).config.hasHeartCore, true);
 });
+
+test('getLevelConfig falls back to Level 1 for unknown level IDs', () => {
+  const fallback = getLevelConfig(-1);
+  assert.equal(fallback.id, 1);
+  assert.equal(fallback.name, 'The Sleeping Canopy');
+});
