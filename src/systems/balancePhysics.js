@@ -1,3 +1,4 @@
+/** Computes normalized crystal stability percentage (0-100). */
 export function computeStabilityPercent(crystal) {
   if (crystal.fallen) return 0;
   const distPenalty = Math.abs(crystal.position) * 85;
