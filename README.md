@@ -41,9 +41,10 @@ Then open `http://localhost:8080/` in any modern desktop browser.
 
 ## Running Automated Tests
 
-Run the built-in Node.js test suite (zero external dependencies):
+Run the built-in Node.js test suite and syntax check (zero external dependencies):
 
 ```bash
+npm run check:syntax
 npm test
 ```
 
