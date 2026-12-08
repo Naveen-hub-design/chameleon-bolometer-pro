@@ -66,3 +66,16 @@ test('predator danger reaches 100 triggers dangerFull and pause freezes AI', () 
   assert.equal(activeRes.dangerFull, true);
   assert.equal(gameState.dangerMeter, 100);
 });
+
+test('retreating predator returns to hidden state with fresh cooldown', () => {
+  const gameState = createInitialGameState();
+  const predator = createPredator({ id: 'p2', x: 300, y: 200 });
+  predator.state = 'retreating';
+  predator.visibility = 0.3;
+
+  for (let i = 0; i < 25; i++) {
+    updatePredators([predator], gameState, { isScanning: false, elapsedTime: 2 }, 0.05);
+  }
+  assert.equal(predator.state, 'hidden');
+  assert.ok(predator.cooldownTimer > 0);
+});
