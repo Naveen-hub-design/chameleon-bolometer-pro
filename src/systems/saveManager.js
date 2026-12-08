@@ -27,6 +27,7 @@ function getDefaultStorage() {
   return null;
 }
 
+/** Loads campaign progress and audio settings from storage with safe fallback. */
 export function loadProgress(storage = getDefaultStorage()) {
   const fallback = createDefaultSaveData();
   if (!storage) return fallback;
