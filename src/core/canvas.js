@@ -62,9 +62,10 @@ export class CanvasViewport {
     const rect = this.canvas.getBoundingClientRect();
     const cssX = clientX - rect.left;
     const cssY = clientY - rect.top;
+    const safeScale = this.scale > 0 ? this.scale : 1;
     return {
-      x: Math.max(0, Math.min(WORLD_WIDTH, (cssX - this.offsetX) / this.scale)),
-      y: Math.max(0, Math.min(WORLD_HEIGHT, (cssY - this.offsetY) / this.scale)),
+      x: Math.max(0, Math.min(WORLD_WIDTH, (cssX - this.offsetX) / safeScale)),
+      y: Math.max(0, Math.min(WORLD_HEIGHT, (cssY - this.offsetY) / safeScale)),
     };
   }
 
