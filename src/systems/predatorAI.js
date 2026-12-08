@@ -1,3 +1,4 @@
+/** Advances camouflage predator state machine, gaze tracking, and danger meter. */
 export function updatePredators(
   predators,
   gameState,
