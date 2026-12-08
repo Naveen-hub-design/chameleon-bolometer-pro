@@ -51,3 +51,13 @@ test('pausing freezes balance beam angle and crystal position', () => {
   assert.equal(crystal.velocity, 0.5);
   assert.equal(result.fallen, false);
 });
+
+test('beam angle clamps cleanly within [-maxAngle, +maxAngle]', () => {
+  const beam = createBalanceBeam({ maxAngle: 0.45, gustStrength: 0 });
+  const crystal = createCrystal();
+  for (let i = 0; i < 100; i++) {
+    updateBalancePhysics(beam, crystal, 1, 0.02);
+  }
+  assert.ok(beam.angle <= 0.45);
+  assert.ok(beam.angle >= -0.45);
+});
