@@ -3,6 +3,7 @@ import { loadProgress, saveProgress } from './saveManager.js';
 
 export { TOTAL_LEVELS };
 
+/** Returns true when the given 1-based level ID is unlocked. */
 export function isLevelUnlocked(saveData, levelId) {
   return levelId <= (saveData?.unlockedLevel || 1);
 }
