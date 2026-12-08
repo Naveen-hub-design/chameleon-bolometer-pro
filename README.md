@@ -46,3 +46,11 @@ Run the built-in Node.js test suite (zero external dependencies):
 ```bash
 npm test
 ```
+
+## Architecture
+
+- `src/core/`: Canvas viewport (`devicePixelRatio` & fullscreen), `requestAnimationFrame` loop, and keyboard/mouse input.
+- `src/entities/`: Pure data models for `player`, `bolometer`, `heatSource`, `predator`, `crystal`, and `balanceBeam`.
+- `src/systems/`: `pigmentSystem`, `scanning` (range, obstacle ray-blocking, temporary windows), `balancePhysics`, `predatorAI`, `progression`, and `saveManager`.
+- `src/levels/`: Distinct configs (`level1.js`–`level5.js`) and `levelData.js` builder.
+- `src/rendering/` & `src/audio/`: 2D Canvas renderer, parallax jungle background, particles, toasts, HUD, menus, and Web Audio synthesizer.
