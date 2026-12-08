@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chameleon Bolometer — Chromatic Jungle Arcade</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="game-shell" class="game-shell" tabindex="0">
+    <canvas id="game-canvas" aria-label="Chameleon Bolometer Game Canvas"></canvas>
+
+    <!-- In-Game HUD Overlay -->
+    <div id="hud-overlay" class="hud-overlay hidden" aria-live="polite">
+      <div class="hud-top">
+        <div class="hud-group hud-left">
+          <div class="hud-pill level-badge">
+            <span class="hud-label">CHAMBER</span>
+            <span id="hud-level-name" class="hud-value">1 · The Sleeping Canopy</span>
+          </div>
+          <div class="hud-pill heat-counter">
+            <span class="hud-label">HEAT MAP</span>
+            <span id="hud-heat-count" class="hud-value">0 / 3</span>
+          </div>
+          <div id="hud-timer-pill" class="hud-pill timer-pill hidden">
+            <span class="hud-label">TIME</span>
+            <span id="hud-timer" class="hud-value">02:00</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-center">
+          <div class="meter-card stability-card">
+            <div class="meter-header">
+              <span class="hud-label">CRYSTAL STABILITY</span>
+              <span id="hud-stability-text" class="meter-pct">100%</span>
+            </div>
+            <div class="meter-track">
+              <div id="hud-stability-bar" class="meter-fill stability-fill" style="width: 100%"></div>
+            </div>
+          </div>
+          <div class="meter-card danger-card">
+            <div class="meter-header">
+              <span class="hud-label">PREDATOR DANGER</span>
+              <span id="hud-danger-text" class="meter-pct">0%</span>
+            </div>
+            <div class="meter-track">
+              <div id="hud-danger-bar" class="meter-fill danger-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-group hud-right">
+          <button id="btn-hud-sound" class="icon-btn" type="button" title="Toggle Sound (M)" aria-label="Toggle Sound">🔊</button>
+          <button id="btn-hud-restart" class="icon-btn" type="button" title="Restart Level (R)" aria-label="Restart Level">↻</button>
+          <button id="btn-hud-fullscreen" class="icon-btn" type="button" title="Toggle Fullscreen (F)" aria-label="Toggle Fullscreen">⛶</button>
+          <button id="btn-hud-pause" class="icon-btn" type="button" title="Pause (Esc / P)" aria-label="Pause Game">⏸</button>
+        </div>
+      </div>
+
+      <div id="hud-guidance" class="hud-guidance hidden">
+        <span id="hud-guidance-text">Aim with Mouse, select Spectrum (1-4), and hold Click to scan!</span>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="spectrum-dock" role="group" aria-label="Bolometer Pigment Spectra">
+          <button class="spectrum-btn active" data-spectrum="cyan" type="button">
+            <span class="spec-key">1</span>
+            <span class="spec-swatch swatch-cyan"></span>
+            <span class="spec-name">CYAN</span>
+          </button>
+          <button class="spectrum-btn" data-spectrum="green" type="button">
+            <span class="spec-key">2</span>
+            <span class="spec-swatch swatch-green"></span>
+            <span class="spec-name">GREEN</span>
+          </button>
+          <button class="spectrum-btn" data-spectrum="amber" type="button">
+            <span class="spec-key">3</span>
+            <span class="spec-swatch swatch-amber"></span>
+            <span class="spec-name">AMBER</span>
+          </button>
+          <button class="spectrum-btn" data-spectrum="magenta" type="button">
+            <span class="spec-key">4</span>
+            <span class="spec-swatch swatch-magenta"></span>
+            <span class="spec-name">MAGENTA</span>
+          </button>
+        </div>
+
+        <div class="controls-hint">
+          <span><strong>A / D</strong> or <strong>← / →</strong> Balance Crystal</span>
+          <span>•</span>
+          <span><strong>Click / Space</strong> Scan</span>
+          <span>•</span>
+          <span><strong>1–4 / Wheel</strong> Spectrum</span>
+          <span id="hint-zones" class="hidden">• <strong>Q / E / Click Pad</strong> Move Rig</span>
+          <span id="hint-exit" class="hint-exit hidden">• <strong>W / ↑ / Click Portal</strong> Enter Exit</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menus Overlay -->
+    <div id="menu-overlay" class="menu-overlay">
+      <!-- Main Menu -->
+      <section id="screen-main" class="menu-panel">
+        <div class="title-emblem">
+          <div class="emblem-ring"></div>
+          <div class="emblem-core"></div>
+        </div>
+        <p class="eyebrow">5-CHAMBER CHROMATIC EXPEDITION</p>
+        <h1 class="game-title">CHAMELEON<br /><span>BOLOMETER</span></h1>
+        <p class="subtitle">
+          Tune your spectral bolometer, map concealed heat signatures around ruin obstacles, keep the crystal centered, and awaken the Chameleon Heart.
+        </p>
+
+        <div class="menu-actions">
+          <button id="btn-play" class="btn btn-primary" type="button">Play Expedition</button>
+          <button id="btn-level-select" class="btn btn-secondary" type="button">Level Selection (5 Chambers)</button>
+          <div class="menu-row">
+            <button id="btn-instructions" class="btn btn-ghost" type="button">Instructions</button>
+            <button id="btn-settings" class="btn btn-ghost" type="button">Settings</button>
+          </div>
+          <div class="menu-row">
+            <button id="btn-menu-sound" class="btn btn-ghost" type="button">Sound: ON</button>
+            <button id="btn-menu-fullscreen" class="btn btn-ghost" type="button">Fullscreen</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Level Selection -->
+      <section id="screen-levels" class="menu-panel extra-wide hidden">
+        <h2 class="panel-title">Select Jungle Chamber</h2>
+        <div id="level-cards" class="level-cards"></div>
+        <div class="panel-footer">
+          <button id="btn-levels-back" class="btn btn-ghost" type="button">Back to Menu</button>
+        </div>
+      </section>
+
+      <!-- Instructions -->
+      <section id="screen-instructions" class="menu-panel wide hidden">
+        <h2 class="panel-title">Field Manual &amp; Controls</h2>
+        <div class="manual-grid">
+          <div class="manual-card">
+            <h3>1. Pigment-Shift Bolometer</h3>
+            <p>Each heat source matches one spectrum: <strong>Cyan (1)</strong>, <strong>Green (2)</strong>, <strong>Amber (3)</strong>, or <strong>Magenta (4)</strong>. Aim within the dashed range arc and hold <strong>Left Click</strong> or <strong>Space</strong> to scan. Mismatches are rejected.</p>
+          </div>
+          <div class="manual-card">
+            <h3>2. Obstacles &amp; Scanning Zones</h3>
+            <p>From Chamber 3 onward, solid ruin pillars and moving vine barriers block the beam. Use <strong>Q / E</strong> or <strong>Click a Scanning Pad</strong> on the canopy floor to reposition your rig for clear angles, and time temporary thermal windows!</p>
+          </div>
+          <div class="manual-card">
+            <h3>3. Crystal Balance Beam</h3>
+            <p>Keep the fragile crystal centered using <strong>A / D</strong> or <strong>← / →</strong> continuously while scanning and moving. If the crystal slides off either end, the mission fails.</p>
+          </div>
+          <div class="manual-card">
+            <h3>4. Predator Eyes &amp; Exit</h3>
+            <p>Stalkers react to sustained scanning. When a warning ring appears, <strong>pause scanning briefly</strong> so they lose lock. Once all nodes (and the Chameleon Heart in Chamber 5) are mapped, press <strong>W / ↑</strong> or <strong>Click the Exit Portal</strong>.</p>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <button id="btn-instructions-back" class="btn btn-primary" type="button">Back to Menu</button>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section id="screen-settings" class="menu-panel hidden">
+        <h2 class="panel-title">Settings</h2>
+        <div class="settings-list">
+          <label class="setting-row">
+            <span>Audio Enabled</span>
+            <input id="chk-sound-enabled" type="checkbox" checked />
+          </label>
+          <label class="setting-row">
+            <span>Master Volume (<span id="lbl-volume">75%</span>)</span>
+            <input id="rng-volume" type="range" min="0" max="100" value="75" />
+          </label>
+          <div class="setting-row">
+            <span>Display Mode</span>
+            <button id="btn-settings-fullscreen" class="btn btn-ghost btn-sm" type="button">Toggle Fullscreen</button>
+          </div>
+          <div class="setting-row">
+            <span>Campaign Progress</span>
+            <div class="reset-group">
+              <button id="btn-reset-save" class="btn btn-danger btn-sm" type="button">Reset Save Data</button>
+              <button id="btn-reset-cancel" class="btn btn-ghost btn-sm hidden" type="button">Cancel</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <button id="btn-settings-back" class="btn btn-primary" type="button">Done</button>
+        </div>
+      </section>
+
+      <!-- Pause Menu -->
+      <section id="screen-paused" class="menu-panel hidden">
+        <p class="eyebrow">SIMULATION SUSPENDED</p>
+        <h2 class="panel-title">Expedition Paused</h2>
+        <div class="menu-actions">
+          <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+          <button id="btn-pause-restart" class="btn btn-secondary" type="button">Restart Level</button>
+          <button id="btn-pause-levels" class="btn btn-ghost" type="button">Level Selection</button>
+          <button id="btn-pause-main" class="btn btn-ghost" type="button">Main Menu</button>
+        </div>
+      </section>
+
+      <!-- Level Complete -->
+      <section id="screen-complete" class="menu-panel hidden">
+        <p class="eyebrow success-text">HEAT MAP CALIBRATED</p>
+        <h2 id="complete-title" class="panel-title">Chamber Complete!</h2>
+        <p id="complete-stats" class="subtitle"></p>
+        <div class="menu-actions">
+          <button id="btn-next-level" class="btn btn-primary" type="button">Proceed to Next Chamber</button>
+          <button id="btn-complete-replay" class="btn btn-secondary" type="button">Replay Chamber</button>
+          <button id="btn-complete-levels" class="btn btn-ghost" type="button">Level Selection</button>
+        </div>
+      </section>
+
+      <!-- Failed -->
+      <section id="screen-failed" class="menu-panel hidden">
+        <p class="eyebrow danger-text">EXPEDITION TERMINATED</p>
+        <h2 class="panel-title">Mission Failed</h2>
+        <p id="failed-reason" class="subtitle">The crystal payload shattered on the canopy floor.</p>
+        <div class="menu-actions">
+          <button id="btn-retry" class="btn btn-primary" type="button">Retry Chamber</button>
+          <button id="btn-failed-levels" class="btn btn-secondary" type="button">Level Selection</button>
+          <button id="btn-failed-main" class="btn btn-ghost" type="button">Main Menu</button>
+        </div>
+      </section>
+
+      <!-- Campaign Victory -->
+      <section id="screen-victory" class="menu-panel wide victory-panel hidden">
+        <div class="title-emblem victory-emblem">
+          <div class="emblem-ring"></div>
+          <div class="emblem-core"></div>
+        </div>
+        <p class="eyebrow success-text">CAMPAIGN COMPLETE · ALL 5 CHAMBERS MAPPED</p>
+        <h2 class="panel-title victory-headline">THE CHROMATIC JUNGLE IS REVEALED</h2>
+        <p id="victory-stats" class="subtitle"></p>
+        <div id="victory-breakdown" class="victory-breakdown"></div>
+        <div class="menu-actions">
+          <div class="menu-row">
+            <button id="btn-victory-replay" class="btn btn-primary" type="button">Replay from Level 1</button>
+            <button id="btn-victory-levels" class="btn btn-secondary" type="button">Level Selection</button>
+          </div>
+          <button id="btn-victory-main" class="btn btn-ghost" type="button">Main Menu</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
