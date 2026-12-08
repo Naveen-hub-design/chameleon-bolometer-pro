@@ -141,3 +141,15 @@ test('paused scanning freezes progress and pulse animations', () => {
   assert.equal(pausedResult.event, 'paused');
   assert.equal(src.scanProgress, savedProgress);
 });
+
+test('discovered heat source remains marked across subsequent idle and mismatch scans', () => {
+  const bolometer = createBolometer({ originX: 640, originY: 515, range: 600, activeSpectrum: 'cyan' });
+  const src = createHeatSource({ id: 'persist', x: 640, y: 260, spectrum: 'cyan' });
+  aimBolometer(bolometer, 640, 260);
+  updateScanning(bolometer, [src], 0.8, { isScanning: true });
+  assert.equal(src.discovered, true);
+
+  bolometer.activeSpectrum = 'amber';
+  updateScanning(bolometer, [src], 0.5, { isScanning: true });
+  assert.equal(src.discovered, true);
+});
