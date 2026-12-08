@@ -1,5 +1,6 @@
 import { SPECTRA, SPECTRUM_ORDER } from '../config.js';
 
+/** Validates whether a spectrum identifier exists in SPECTRA. */
 export function isValidSpectrum(spectrumId) {
   return Object.prototype.hasOwnProperty.call(SPECTRA, spectrumId);
 }
