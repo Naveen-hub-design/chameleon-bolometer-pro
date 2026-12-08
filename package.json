@@ -1,6 +1,6 @@
 {
   "name": "chameleon-bolometer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A 2D chromatic jungle arcade game featuring pigment-shift thermal scanning, crystal balance physics, and camouflage predators.",
   "type": "module",
   "scripts": {
