@@ -116,3 +116,14 @@ test('settings updates and resetProgress persist cleanly to storage', () => {
   assert.equal(fresh.unlockedLevel, 1);
   assert.deepEqual(fresh.completedLevels, []);
 });
+
+test('loadProgress recovers safely when storage contains corrupted JSON', () => {
+  const brokenStorage = {
+    getItem: () => '{not-valid-json',
+    setItem: () => {},
+  };
+  const data = getInitialProgression(brokenStorage);
+  assert.equal(data.unlockedLevel, 1);
+  assert.deepEqual(data.completedLevels, []);
+  assert.equal(data.settings.soundEnabled, true);
+});
