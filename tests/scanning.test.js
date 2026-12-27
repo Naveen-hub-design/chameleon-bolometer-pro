@@ -178,3 +178,9 @@ test('segmentIntersectsRect returns null for degenerate or missing rectangles', 
   assert.equal(segmentIntersectsRect(0, 0, 100, 100, { x: 10, y: 10, w: 0, h: 20 }), null);
   assert.equal(segmentIntersectsRect(0, 0, 100, 100, { x: 10, y: 10, w: 20, h: -5 }), null);
 });
+
+test('createBolometer falls back to safe positive range and reticleRadius', () => {
+  const b = createBolometer({ range: -100, reticleRadius: 0 });
+  assert.equal(b.range, 660);
+  assert.equal(b.reticleRadius, 38);
+});
