@@ -77,3 +77,10 @@ test('createBalanceBeam enforces positive halfLength and maxAngle', () => {
   assert.equal(beam.halfLength, 155);
   assert.equal(beam.maxAngle, 0.48);
 });
+
+test('createCrystal enforces positive radius and finite position/velocity', () => {
+  const c = createCrystal({ radius: -5, position: Number.NaN, velocity: Number.POSITIVE_INFINITY });
+  assert.equal(c.radius, 18);
+  assert.equal(c.position, 0);
+  assert.equal(c.velocity, 0);
+});
