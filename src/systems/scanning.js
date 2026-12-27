@@ -5,6 +5,9 @@ export function distanceBetween(x1, y1, x2, y2) {
 }
 
 export function aimBolometer(bolometer, worldX, worldY) {
+  if (!bolometer || !Number.isFinite(worldX) || !Number.isFinite(worldY)) {
+    return;
+  }
   bolometer.aimX = worldX;
   bolometer.aimY = worldY;
   bolometer.aimAngle = Math.atan2(worldY - bolometer.originY, worldX - bolometer.originX);

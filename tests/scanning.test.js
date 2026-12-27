@@ -153,3 +153,21 @@ test('discovered heat source remains marked across subsequent idle and mismatch 
   updateScanning(bolometer, [src], 0.5, { isScanning: true });
   assert.equal(src.discovered, true);
 });
+
+test('aimBolometer ignores non-finite coordinates and null bolometer', () => {
+  const bolometer = {
+    originX: 640,
+    originY: 515,
+    aimX: 300,
+    aimY: 200,
+    aimAngle: -1,
+  };
+
+  aimBolometer(bolometer, Number.NaN, 100);
+  aimBolometer(bolometer, 100, Number.POSITIVE_INFINITY);
+  aimBolometer(null, 100, 100);
+
+  assert.equal(bolometer.aimX, 300);
+  assert.equal(bolometer.aimY, 200);
+  assert.equal(bolometer.aimAngle, -1);
+});
