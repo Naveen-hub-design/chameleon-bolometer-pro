@@ -1,12 +1,15 @@
 /** Computes normalized crystal stability percentage (0-100). */
 export function computeStabilityPercent(crystal) {
-  if (crystal.fallen) return 0;
+  if (!crystal || crystal.fallen) return 0;
   const distPenalty = Math.abs(crystal.position) * 85;
   const speedPenalty = Math.min(25, Math.abs(crystal.velocity) * 18);
   return Math.max(0, Math.min(100, Math.round(100 - distPenalty - speedPenalty)));
 }
 
 export function updateBalancePhysics(beam, crystal, inputDir = 0, dt = 0.016, { paused = false } = {}) {
+  if (!beam || !crystal) {
+    return { stability: 0, warning: false, fallen: false };
+  }
   if (paused) {
     return {
       stability: computeStabilityPercent(crystal),

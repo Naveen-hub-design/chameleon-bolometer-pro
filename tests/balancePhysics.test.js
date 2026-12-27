@@ -61,3 +61,13 @@ test('beam angle clamps cleanly within [-maxAngle, +maxAngle]', () => {
   assert.ok(beam.angle <= 0.45);
   assert.ok(beam.angle >= -0.45);
 });
+
+test('balancePhysics safely handles null or undefined beam/crystal inputs', () => {
+  assert.equal(computeStabilityPercent(null), 0);
+  assert.equal(computeStabilityPercent(undefined), 0);
+  assert.deepEqual(updateBalancePhysics(null, null, 0, 0.016), {
+    stability: 0,
+    warning: false,
+    fallen: false,
+  });
+});
