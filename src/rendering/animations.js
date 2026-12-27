@@ -14,6 +14,7 @@ export class ToastManager {
   }
 
   push(x, y, text, color = '#00f0ff', duration = 1.3) {
+    const safeDuration = Number.isFinite(duration) && duration > 0 ? duration : 1.3;
     if (this.toasts.length >= 6) {
       this.toasts.shift();
     }
@@ -22,8 +23,8 @@ export class ToastManager {
       y,
       text,
       color,
-      life: duration,
-      maxLife: duration,
+      life: safeDuration,
+      maxLife: safeDuration,
     });
   }
 

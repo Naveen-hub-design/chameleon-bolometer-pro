@@ -17,3 +17,16 @@ test('ToastManager caps active toasts, pauses cleanly, and expires after duratio
   tm.update(1.2, false);
   assert.equal(tm.toasts.length, 0);
 });
+
+test('ToastManager falls back to default positive duration for invalid durations', () => {
+  const manager = new ToastManager();
+  manager.push(100, 100, 'Zero', '#fff', 0);
+  manager.push(100, 100, 'Negative', '#fff', -2);
+  manager.push(100, 100, 'NaN', '#fff', Number.NaN);
+
+  assert.equal(manager.toasts.length, 3);
+  for (const t of manager.toasts) {
+    assert.equal(t.life, 1.3);
+    assert.equal(t.maxLife, 1.3);
+  }
+});
