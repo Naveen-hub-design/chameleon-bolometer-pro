@@ -5,6 +5,9 @@ export { TOTAL_LEVELS };
 
 /** Returns true when the given 1-based level ID is unlocked. */
 export function isLevelUnlocked(saveData, levelId) {
+  if (!Number.isInteger(levelId) || levelId < 1 || levelId > TOTAL_LEVELS) {
+    return false;
+  }
   return levelId <= (saveData?.unlockedLevel || 1);
 }
 
@@ -39,7 +42,11 @@ export function completeLevelProgress(
   }
 
   const prevBest = next.bestTimes[levelId];
-  if (typeof elapsedTime === 'number' && (typeof prevBest !== 'number' || elapsedTime < prevBest)) {
+  if (
+    Number.isFinite(elapsedTime) &&
+    elapsedTime >= 0 &&
+    (typeof prevBest !== 'number' || elapsedTime < prevBest)
+  ) {
     next.bestTimes[levelId] = Number(elapsedTime.toFixed(2));
   }
 

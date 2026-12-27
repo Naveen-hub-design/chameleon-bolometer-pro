@@ -127,3 +127,19 @@ test('loadProgress recovers safely when storage contains corrupted JSON', () => 
   assert.deepEqual(data.completedLevels, []);
   assert.equal(data.settings.soundEnabled, true);
 });
+
+test('isLevelUnlocked rejects out-of-range IDs and completeLevelProgress ignores invalid times', () => {
+  const storage = createMockStorage();
+  const saveData = getInitialProgression(storage);
+
+  assert.equal(isLevelUnlocked(saveData, 0), false);
+  assert.equal(isLevelUnlocked(saveData, -1), false);
+  assert.equal(isLevelUnlocked(saveData, 99), false);
+  assert.equal(isLevelUnlocked(saveData, 1.5), false);
+
+  const res = completeLevelProgress(saveData, 1, -5, storage);
+  assert.equal(res.saveData.bestTimes[1], undefined);
+
+  const resNaN = completeLevelProgress(res.saveData, 1, Number.NaN, storage);
+  assert.equal(resNaN.saveData.bestTimes[1], undefined);
+});
