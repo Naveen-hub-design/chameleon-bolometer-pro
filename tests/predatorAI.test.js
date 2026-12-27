@@ -114,3 +114,16 @@ test('updatePredators safely ignores invalid dt and missing predators/gameState'
   assert.equal(predators[0].phase, 0);
   assert.equal(gameState.dangerMeter, 10);
 });
+
+test('createPredator enforces positive warningDuration and non-negative cooldownTimer', async () => {
+  const { createPredator } = await import('../src/entities/predator.js');
+  const p = createPredator({
+    id: 'p-test',
+    x: 100,
+    y: 100,
+    warningDuration: 0,
+    initialDelay: -2,
+  });
+  assert.equal(p.warningDuration, 2.5);
+  assert.equal(p.cooldownTimer, 3.0);
+});

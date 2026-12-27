@@ -17,8 +17,8 @@ export function createPredator({
     patrolRadius,
     sensitivity,
     aggressionRate,
-    warningDuration,
-    cooldownTimer: initialDelay,
+    warningDuration: Number.isFinite(warningDuration) && warningDuration > 0 ? warningDuration : 2.5,
+    cooldownTimer: Number.isFinite(initialDelay) && initialDelay >= 0 ? initialDelay : 3.0,
     state: 'hidden', // 'hidden' | 'peeking' | 'tracking' | 'warning' | 'attacking' | 'retreating'
     visibility: 0, // 0 (camouflaged) -> 1 (fully open)
     eyeOpenness: 0.05,
