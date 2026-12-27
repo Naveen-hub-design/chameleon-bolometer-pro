@@ -24,10 +24,13 @@ export class GameLoop {
 
   loop(now) {
     if (!this.running) return;
-    const rawDt = (now - this.lastTime) / 1000;
-    this.lastTime = now;
-    const dt = Math.min(0.05, Math.max(0, rawDt));
-    this.tickFn(dt);
+    const rawDt =
+      Number.isFinite(now) && Number.isFinite(this.lastTime) ? (now - this.lastTime) / 1000 : 0;
+    this.lastTime = Number.isFinite(now) ? now : this.lastTime;
+    const dt = Number.isFinite(rawDt) ? Math.min(0.05, Math.max(0, rawDt)) : 0;
+    if (typeof this.tickFn === 'function') {
+      this.tickFn(dt);
+    }
     this.rafId = requestAnimationFrame(this.frame);
   }
 }
