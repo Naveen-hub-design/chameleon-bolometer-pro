@@ -71,3 +71,9 @@ test('balancePhysics safely handles null or undefined beam/crystal inputs', () =
     fallen: false,
   });
 });
+
+test('createBalanceBeam enforces positive halfLength and maxAngle', () => {
+  const beam = createBalanceBeam({ halfLength: -10, maxAngle: 0 });
+  assert.equal(beam.halfLength, 155);
+  assert.equal(beam.maxAngle, 0.48);
+});

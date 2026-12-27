@@ -14,8 +14,8 @@ export function createBalanceBeam({
   return {
     x,
     y,
-    halfLength,
-    maxAngle,
+    halfLength: Number.isFinite(halfLength) && halfLength > 0 ? Math.max(20, halfLength) : 155,
+    maxAngle: Number.isFinite(maxAngle) && maxAngle > 0 ? Math.max(0.05, maxAngle) : 0.48,
     angle,
     angularVelocity,
     tiltControlAccel,
