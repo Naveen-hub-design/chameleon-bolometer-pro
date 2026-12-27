@@ -184,3 +184,15 @@ test('createBolometer falls back to safe positive range and reticleRadius', () =
   assert.equal(b.range, 660);
   assert.equal(b.reticleRadius, 38);
 });
+
+test('createHeatSource falls back to positive activeDuration and dormantDuration', () => {
+  const hs = createHeatSource({
+    id: 'test-hs',
+    x: 100,
+    y: 100,
+    activeDuration: 0,
+    dormantDuration: -1,
+  });
+  assert.equal(hs.activeDuration, 5.5);
+  assert.equal(hs.dormantDuration, 2.5);
+});
