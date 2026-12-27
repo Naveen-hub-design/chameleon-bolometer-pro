@@ -33,6 +33,9 @@ export function isTargetHitByReticle(bolometer, heatSource) {
  * Returns { t, x, y } for the entry intersection in [0, 1], or null if clear.
  */
 export function segmentIntersectsRect(x1, y1, x2, y2, rect) {
+  if (!rect || rect.w <= 0 || rect.h <= 0) {
+    return null;
+  }
   const dx = x2 - x1;
   const dy = y2 - y1;
   let t0 = 0;

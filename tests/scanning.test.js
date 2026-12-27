@@ -5,6 +5,7 @@ import { createHeatSource } from '../src/entities/heatSource.js';
 import {
   aimBolometer,
   isPointInRange,
+  segmentIntersectsRect,
   updateScanning,
   updateObstacles,
   countDiscovered,
@@ -170,4 +171,10 @@ test('aimBolometer ignores non-finite coordinates and null bolometer', () => {
   assert.equal(bolometer.aimX, 300);
   assert.equal(bolometer.aimY, 200);
   assert.equal(bolometer.aimAngle, -1);
+});
+
+test('segmentIntersectsRect returns null for degenerate or missing rectangles', () => {
+  assert.equal(segmentIntersectsRect(0, 0, 100, 100, null), null);
+  assert.equal(segmentIntersectsRect(0, 0, 100, 100, { x: 10, y: 10, w: 0, h: 20 }), null);
+  assert.equal(segmentIntersectsRect(0, 0, 100, 100, { x: 10, y: 10, w: 20, h: -5 }), null);
 });
