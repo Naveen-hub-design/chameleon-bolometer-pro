@@ -3,8 +3,8 @@ import { SPECTRA } from '../config.js';
 export class AudioManager {
   constructor({ soundEnabled = true, volume = 0.75 } = {}) {
     this.ctx = null;
-    this.soundEnabled = soundEnabled;
-    this.volume = volume;
+    this.soundEnabled = Boolean(soundEnabled);
+    this.volume = Number.isFinite(volume) ? Math.max(0, Math.min(1, volume)) : 0.75;
     this.lastScanTick = 0;
     this.lastBalanceTick = 0;
     this.lastFailTone = 0;
@@ -31,7 +31,7 @@ export class AudioManager {
 
   setSettings({ soundEnabled, volume }) {
     if (typeof soundEnabled === 'boolean') this.soundEnabled = soundEnabled;
-    if (typeof volume === 'number') this.volume = Math.max(0, Math.min(1, volume));
+    if (Number.isFinite(volume)) this.volume = Math.max(0, Math.min(1, volume));
   }
 
   playTone({ freq = 440, endFreq = null, type = 'sine', duration = 0.14, gain = 0.18, delay = 0 } = {}) {
