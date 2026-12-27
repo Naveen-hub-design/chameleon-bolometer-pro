@@ -13,7 +13,8 @@ export function updatePredators(
   } = {},
   dt = 0.016
 ) {
-  if (paused) {
+  const safeDt = Number.isFinite(dt) && dt > 0 ? dt : 0;
+  if (paused || safeDt === 0 || !Array.isArray(predators) || !gameState) {
     return { warningTriggered: false, attackTriggered: false, dangerFull: false };
   }
 

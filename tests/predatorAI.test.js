@@ -79,3 +79,38 @@ test('retreating predator returns to hidden state with fresh cooldown', () => {
   assert.equal(predator.state, 'hidden');
   assert.ok(predator.cooldownTimer > 0);
 });
+
+test('updatePredators safely ignores invalid dt and missing predators/gameState', () => {
+  const resultNoPreds = updatePredators(null, null, {}, 0.016);
+  assert.deepEqual(resultNoPreds, {
+    warningTriggered: false,
+    attackTriggered: false,
+    dangerFull: false,
+  });
+
+  const predators = [
+    {
+      id: 'p1',
+      anchorX: 100,
+      anchorY: 100,
+      x: 100,
+      y: 100,
+      patrolRadius: 10,
+      phase: 0,
+      sensitivity: 0.5,
+      aggressionRate: 1,
+      warningDuration: 2,
+      state: 'hidden',
+      visibility: 0,
+      attackPulse: 0,
+      gazeAngle: 0,
+      cooldown: 1,
+    },
+  ];
+  const gameState = { dangerMeter: 10 };
+
+  updatePredators(predators, gameState, {}, -0.5);
+  updatePredators(predators, gameState, {}, Number.NaN);
+  assert.equal(predators[0].phase, 0);
+  assert.equal(gameState.dangerMeter, 10);
+});
