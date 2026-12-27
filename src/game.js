@@ -56,7 +56,8 @@ export class ChameleonBolometerGame {
       onRestart: () => {
         if (
           this.gameState.screen === GAME_STATES.PLAYING ||
-          this.gameState.screen === GAME_STATES.PAUSED
+          this.gameState.screen === GAME_STATES.PAUSED ||
+          this.gameState.screen === GAME_STATES.FAILED
         ) {
           this.startLevel(this.gameState.currentLevelId);
         }
