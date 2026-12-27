@@ -27,7 +27,8 @@ export function buildLevelInstance(levelId) {
   const zones = config.scanningZones && config.scanningZones.length > 0
     ? config.scanningZones.map((z) => ({ ...z }))
     : [{ id: 'default', x: config.bolometer.originX, y: 555, label: 'Canopy Stand' }];
-  const startZoneIdx = Math.min(zones.length - 1, config.defaultZoneIndex || 0);
+  const rawZoneIdx = Number.isInteger(config.defaultZoneIndex) ? config.defaultZoneIndex : 0;
+  const startZoneIdx = Math.max(0, Math.min(zones.length - 1, rawZoneIdx));
   const startZone = zones[startZoneIdx];
 
   const player = createPlayer(startZone.x, startZone.y);

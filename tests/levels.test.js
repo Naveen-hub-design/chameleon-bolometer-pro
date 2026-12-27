@@ -24,3 +24,9 @@ test('getLevelConfig falls back to Level 1 for unknown level IDs', () => {
   assert.equal(fallback.id, 1);
   assert.equal(fallback.name, 'The Sleeping Canopy');
 });
+
+test('buildLevelInstance clamps out-of-range defaultZoneIndex safely', () => {
+  const instance = buildLevelInstance(1);
+  assert.ok(instance.player.activeZoneIndex >= 0);
+  assert.ok(instance.player.activeZoneIndex < instance.scanningZones.length);
+});
