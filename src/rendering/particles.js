@@ -1,6 +1,6 @@
 export class ParticleSystem {
   constructor(maxParticles = 180) {
-    this.maxParticles = maxParticles;
+    this.maxParticles = Number.isFinite(maxParticles) && maxParticles > 0 ? Math.floor(maxParticles) : 180;
     this.particles = [];
   }
 
@@ -9,20 +9,25 @@ export class ParticleSystem {
   }
 
   emitBurst(x, y, { color = '#00f0ff', count = 18, speedMin = 40, speedMax = 170, size = 3.5, life = 0.85 } = {}) {
-    for (let i = 0; i < count; i++) {
+    const safeCount = Number.isFinite(count) && count > 0 ? Math.floor(count) : 0;
+    if (safeCount === 0) return;
+    const safeSize = Number.isFinite(size) && size > 0 ? size : 3.5;
+    const safeLife = Number.isFinite(life) && life > 0 ? life : 0.85;
+
+    for (let i = 0; i < safeCount; i++) {
       if (this.particles.length >= this.maxParticles) {
         this.particles.shift();
       }
-      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      const angle = (Math.PI * 2 * i) / safeCount + (Math.random() - 0.5) * 0.4;
       const speed = speedMin + Math.random() * (speedMax - speedMin);
       this.particles.push({
         x,
         y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        size: size * (0.7 + Math.random() * 0.6),
-        life: life * (0.75 + Math.random() * 0.45),
-        maxLife: life,
+        size: safeSize * (0.7 + Math.random() * 0.6),
+        life: safeLife * (0.75 + Math.random() * 0.45),
+        maxLife: safeLife,
         color,
         gravity: 35,
       });

@@ -14,3 +14,21 @@ test('ParticleSystem respects maxParticles cap, updates lifecycle, and pauses cl
   ps.update(1.0, false);
   assert.equal(ps.particles.length, 0);
 });
+
+test('ParticleSystem validates invalid maxParticles, count, size, and life values', () => {
+  const psInvalidCap = new ParticleSystem(-5);
+  assert.equal(psInvalidCap.maxParticles, 180);
+
+  const psNaNCap = new ParticleSystem(Number.NaN);
+  assert.equal(psNaNCap.maxParticles, 180);
+
+  const ps = new ParticleSystem(20);
+  ps.emitBurst(50, 50, { count: 0 });
+  ps.emitBurst(50, 50, { count: -3 });
+  assert.equal(ps.particles.length, 0);
+
+  ps.emitBurst(50, 50, { count: 2, size: -1, life: 0 });
+  assert.equal(ps.particles.length, 2);
+  assert.equal(ps.particles[0].maxLife, 0.85);
+  assert.ok(ps.particles[0].size > 0);
+});
