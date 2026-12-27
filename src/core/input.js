@@ -4,7 +4,7 @@ export class InputManager {
   constructor(canvas, viewport, callbacks = {}) {
     this.canvas = canvas;
     this.viewport = viewport;
-    this.callbacks = callbacks;
+    this.callbacks = callbacks && typeof callbacks === 'object' ? callbacks : {};
     this.keys = new Set();
     this.pointerWorld = { x: 640, y: 280 };
     this.pointerDown = false;
@@ -36,6 +36,14 @@ export class InputManager {
     this.canvas.removeEventListener('wheel', this.onWheel);
   }
 
+  invokeCallback(name, ...args) {
+    const fn = this.callbacks[name];
+    if (typeof fn === 'function') {
+      return fn(...args);
+    }
+    return undefined;
+  }
+
   resetInputState() {
     this.keys.clear();
     this.pointerDown = false;
@@ -48,23 +56,23 @@ export class InputManager {
       e.preventDefault();
     }
 
-    this.callbacks.onUserGesture?.();
+    this.invokeCallback('onUserGesture');
 
     const wasDown = this.keys.has(code);
     this.keys.add(code);
 
     if (wasDown) return;
 
-    if (code === 'Digit1') this.callbacks.onSelectSpectrum?.('cyan');
-    else if (code === 'Digit2') this.callbacks.onSelectSpectrum?.('green');
-    else if (code === 'Digit3') this.callbacks.onSelectSpectrum?.('amber');
-    else if (code === 'Digit4') this.callbacks.onSelectSpectrum?.('magenta');
-    else if (code === 'KeyQ') this.callbacks.onMoveZone?.(-1);
-    else if (code === 'KeyE') this.callbacks.onMoveZone?.(1);
-    else if (code === 'Escape' || code === 'KeyP') this.callbacks.onTogglePause?.();
-    else if (code === 'KeyR') this.callbacks.onRestart?.();
-    else if (code === 'KeyF') this.callbacks.onToggleFullscreen?.();
-    else if (code === 'KeyM') this.callbacks.onToggleSound?.();
+    if (code === 'Digit1') this.invokeCallback('onSelectSpectrum', 'cyan');
+    else if (code === 'Digit2') this.invokeCallback('onSelectSpectrum', 'green');
+    else if (code === 'Digit3') this.invokeCallback('onSelectSpectrum', 'amber');
+    else if (code === 'Digit4') this.invokeCallback('onSelectSpectrum', 'magenta');
+    else if (code === 'KeyQ') this.invokeCallback('onMoveZone', -1);
+    else if (code === 'KeyE') this.invokeCallback('onMoveZone', 1);
+    else if (code === 'Escape' || code === 'KeyP') this.invokeCallback('onTogglePause');
+    else if (code === 'KeyR') this.invokeCallback('onRestart');
+    else if (code === 'KeyF') this.invokeCallback('onToggleFullscreen');
+    else if (code === 'KeyM') this.invokeCallback('onToggleSound');
     else if (code === 'KeyW' || code === 'ArrowUp' || code === 'Enter') {
       this.exitTriggered = true;
     }
