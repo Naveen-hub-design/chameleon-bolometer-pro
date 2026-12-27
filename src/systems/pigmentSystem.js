@@ -10,7 +10,7 @@ export function getSpectrumInfo(spectrumId) {
 }
 
 export function selectSpectrum(bolometer, spectrumId) {
-  if (!isValidSpectrum(spectrumId)) {
+  if (!bolometer || !isValidSpectrum(spectrumId)) {
     return false;
   }
   if (bolometer.activeSpectrum === spectrumId) {
@@ -22,6 +22,7 @@ export function selectSpectrum(bolometer, spectrumId) {
 }
 
 export function cycleSpectrum(bolometer, direction = 1) {
+  if (!bolometer) return null;
   const currentIndex = SPECTRUM_ORDER.indexOf(bolometer.activeSpectrum);
   const safeIndex = currentIndex === -1 ? 0 : currentIndex;
   const nextIndex = (safeIndex + direction + SPECTRUM_ORDER.length) % SPECTRUM_ORDER.length;

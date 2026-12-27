@@ -41,3 +41,10 @@ test('isSpectrumMatch only succeeds when bolometer and heat source spectra match
   assert.equal(isSpectrumMatch(bolometer, greenNode), true);
   assert.equal(isSpectrumMatch(bolometer, amberNode), false);
 });
+
+test('selectSpectrum and cycleSpectrum safely handle null or undefined bolometer', () => {
+  assert.equal(selectSpectrum(null, 'cyan'), false);
+  assert.equal(selectSpectrum(undefined, 'green'), false);
+  assert.equal(cycleSpectrum(null, 1), null);
+  assert.equal(cycleSpectrum(undefined, -1), null);
+});
