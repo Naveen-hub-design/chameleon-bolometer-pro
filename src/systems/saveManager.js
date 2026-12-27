@@ -1,4 +1,4 @@
-import { SAVE_STORAGE_KEY } from '../config.js';
+import { SAVE_STORAGE_KEY, TOTAL_LEVELS } from '../config.js';
 
 export function createDefaultSaveData() {
   return {
@@ -38,7 +38,11 @@ export function loadProgress(storage = getDefaultStorage()) {
     const parsed = JSON.parse(raw);
     return {
       unlockedLevel: Math.max(1, Number(parsed.unlockedLevel) || 1),
-      completedLevels: Array.isArray(parsed.completedLevels) ? [...new Set(parsed.completedLevels)] : [],
+      completedLevels: Array.isArray(parsed.completedLevels)
+        ? [...new Set(parsed.completedLevels)].filter(
+            (id) => Number.isInteger(id) && id >= 1 && id <= TOTAL_LEVELS
+          )
+        : [],
       bestTimes: parsed.bestTimes && typeof parsed.bestTimes === 'object' ? { ...parsed.bestTimes } : {},
       campaignStats: {
         totalScans: Number(parsed.campaignStats?.totalScans) || 0,

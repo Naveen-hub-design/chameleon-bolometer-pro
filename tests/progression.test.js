@@ -143,3 +143,13 @@ test('isLevelUnlocked rejects out-of-range IDs and completeLevelProgress ignores
   const resNaN = completeLevelProgress(res.saveData, 1, Number.NaN, storage);
   assert.equal(resNaN.saveData.bestTimes[1], undefined);
 });
+
+test('loadProgress filters invalid entries from completedLevels', () => {
+  const storage = createMockStorage();
+  storage.setItem(
+    'chameleon_bolometer_save_v1',
+    JSON.stringify({ unlockedLevel: 2, completedLevels: [1, 'bad', -1, 99, 1] })
+  );
+  const loaded = getInitialProgression(storage);
+  assert.deepEqual(loaded.completedLevels, [1]);
+});
